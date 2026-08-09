@@ -1,0 +1,41 @@
+# Build outputs
+**/build/
+**/build_*/
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/Makefile
+**/CTestTestfile.cmake
+**/Testing/
+*.o
+*.a
+*.so
+RobotMain
+ArmTaskClientTests
+
+# Python caches and local environments
+**/__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Runtime files and logs
+*.log
+*.pid
+nohup.out
+tmp/
+.tmp_compile_stubs/
+
+# Local editor and agent metadata
+.agents/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*~
+
+# Local camera captures and scratch files
+example/vision_py/dog_eye_raw.jpg
+example/vision_py/test_result_2.jpg
+example/vision_py/tempCodeRunnerFile.py
