@@ -1,0 +1,72 @@
+{
+  "schema": "ruikang.cargo_storage.v6",
+  "enabled": true,
+  "coordinate_frame": "dog_logical",
+  "_safety_note": "Commissioning seed values only: A/B are front-head bays in dog_logical coordinates. Run dual_slot at low speed with the robot supported and emergency stop ready, then tune each waypoint on the physical robot. No slot, gripper, release, or stow feedback is checked. No Python cargo task duration deadline is enforced; ArmTaskClient heartbeat supervision and its single safe retry remain active.",
+  "heartbeat_interval_s": 0.5,
+  "retries": 1,
+  "global": {
+    "slot_clearance_target_mm": [0.0, -180.0, 160.0],
+    "destination_clearance_target_mm": [180.0, 0.0, 160.0],
+    "stow_pose_deg": {
+      "base": -90.0,
+      "shoulder": -70.0,
+      "elbow": 175.0,
+      "speed": 20,
+      "acc": 20
+    }
+  },
+  "slots": {
+    "A": {
+      "pickup_open_hand_rad": 1.57,
+      "pre_pick_target_mm": [90, -170, 70.0],
+      "pick_target_mm": [90, -170, -155],
+      "lift_target_mm": [90, -170.0, 70.0],
+      "pre_place_target_mm": [90, -190, 70.0],
+      "place_target_mm": [90, -190, -130],
+      "retreat_target_mm": [90, -190.0, 70.0]
+    },
+    "B": {
+      "pickup_open_hand_rad": 1.57,
+      "pre_pick_target_mm": [-50, -180, 70.0],
+      "pick_target_mm": [-50, -180, -145],
+      "lift_target_mm": [-50, -180.0, 70.0],
+      "pre_place_target_mm": [-50, -100, 0.0],
+      "place_target_mm": [-50, -200, -100],
+      "retreat_target_mm": [-50, -200.0, 100.0]
+    }
+  },
+  "state06": {
+    "fallback_place_target_mm": [-250.0, 0.0, 50.0],
+    "vacated_target_height_compensation_mm": 38.0,
+    "slot_action_settle_s": 1.5,
+    "slot_precision_settle_s": 3.0,
+    "platform_release_settle_s": 4.0,
+    "post_release_vertical_lift_mm": 60.0
+  },
+  "state08": {
+    "platform_release_hand_rad": 1.5707963267948966,
+    "platform_release_settle_s": 4,
+    "post_release_vertical_lift_mm": 60.0,
+    "post_release_lift_settle_s": 5.0
+  },
+  "platforms": {
+    "1": {
+      "target_mm": [320.0, 0.0, -125.0],
+      "tool_angle_rad": 2.88
+    },
+    "2": {
+      "target_mm": [-320.0, 0.0, -125.0],
+      "tool_angle_rad": 2.88
+    }
+  },
+  "motion": {
+    "speed": 0.15,
+    "empty_hand_rad": 1.57,
+    "pickup_hand_rad": 3.1,
+    "waypoint_settle_s": 3.0,
+    "grip_settle_s": 1.5,
+    "place_target_settle_s": 3.0,
+    "stow_settle_s": 3.0
+  }
+}
